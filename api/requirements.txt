@@ -1,5 +1,5 @@
 fastapi
 uvicorn
 psycopg2-binary
-pika
-requests
+PyJWT
+argon2-cffi

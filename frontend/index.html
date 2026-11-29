@@ -13,122 +13,90 @@
         --border: #d1d5db;
         --primary: #1d4ed8;
         --primary-hover: #1e40af;
+        --ok: #166534;
+        --ok-bg: #dcfce7;
+        --warn: #92400e;
+        --warn-bg: #fef3c7;
+        --bad: #991b1b;
+        --bad-bg: #fee2e2;
+        --info: #1e3a8a;
+        --info-bg: #dbeafe;
       }
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
       body {
-        font-family:
-          system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         background: var(--bg);
         color: var(--text);
         margin: 0;
         padding: 1.5rem 1rem;
       }
-      main {
-        max-width: 480px;
-        margin: 0 auto;
-      }
-      h2 {
-        text-align: center;
-        font-size: 1.4rem;
-        margin: 0 0 1.25rem;
-      }
+      main { max-width: 520px; margin: 0 auto; }
+      h2 { text-align: center; font-size: 1.4rem; margin: 0 0 1.25rem; }
       .card {
         background: var(--card);
         border-radius: 12px;
         padding: 1.5rem;
         box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        margin-bottom: 1rem;
       }
-      .card[hidden] {
-        display: none;
+      [hidden] { display: none !important; }
+      label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+      input, select, textarea, button {
+        display: block; width: 100%; font: inherit; padding: 0.65rem 0.75rem; margin: 0 0 1rem;
       }
-      label {
-        display: block;
-        font-size: 0.9rem;
-        font-weight: 600;
-        margin-bottom: 0.3rem;
+      input, select, textarea {
+        border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text);
       }
-      input,
-      select,
-      textarea,
-      button {
-        display: block;
-        width: 100%;
-        font: inherit;
-        padding: 0.65rem 0.75rem;
-        margin: 0 0 1rem;
-      }
-      input,
-      select,
-      textarea {
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: #fff;
-        color: var(--text);
-      }
-      input:focus,
-      select:focus,
-      textarea:focus {
-        outline: 2px solid var(--primary);
-        outline-offset: 0;
-        border-color: transparent;
+      input:focus, select:focus, textarea:focus, button:focus-visible {
+        outline: 2px solid var(--primary); outline-offset: 0; border-color: transparent;
       }
       button {
-        border: none;
-        border-radius: 8px;
-        background: var(--primary);
-        color: #fff;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background 0.15s;
+        border: none; border-radius: 8px; background: var(--primary); color: #fff;
+        font-weight: 600; cursor: pointer; transition: background 0.15s;
       }
-      button:hover {
-        background: var(--primary-hover);
-      }
-      button.secundario {
-        background: #e5e7eb;
-        color: var(--text);
-      }
-      button.secundario:hover {
-        background: #d1d5db;
-      }
-      .fila {
-        display: flex;
-        gap: 0.75rem;
-      }
-      .fila > div {
-        flex: 1;
-      }
-      pre {
-        background: var(--bg);
-        border-radius: 8px;
-        padding: 0.75rem;
-        white-space: pre-wrap;
-        word-break: break-word;
-        font-size: 0.9rem;
-      }
-      #msg {
-        text-align: center;
-        font-weight: 600;
-      }
-      p {
-        color: var(--muted);
-        margin-top: 0;
-      }
+      button:hover { background: var(--primary-hover); }
+      button.secundario { background: #e5e7eb; color: var(--text); }
+      button.secundario:hover { background: #d1d5db; }
+      .fila { display: flex; gap: 0.75rem; }
+      .fila > div { flex: 1; }
+      p { color: var(--muted); margin-top: 0; }
+      #msg { text-align: center; font-weight: 600; color: var(--text); }
+      #barra { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+      #barra button { margin: 0; width: auto; padding: 0.45rem 0.8rem; font-size: 0.9rem; }
+      #barra .yo { flex: 1; font-size: 0.85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      dl.resumen { margin: 0 0 1rem; display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; }
+      dl.resumen dt { font-weight: 600; font-size: 0.9rem; }
+      dl.resumen dd { margin: 0; word-break: break-word; }
+      .ticket h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+      .ticket .meta { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.5rem; }
+      .ticket .com { font-size: 0.9rem; margin: 0 0 0.5rem; color: var(--text); }
+      .etiquetas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.25rem; }
+      .tag { font-size: 0.78rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px; }
+      .tag.ok { color: var(--ok); background: var(--ok-bg); }
+      .tag.warn { color: var(--warn); background: var(--warn-bg); }
+      .tag.bad { color: var(--bad); background: var(--bad-bg); }
+      .tag.info { color: var(--info); background: var(--info-bg); }
+      .acciones { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+      .acciones button { margin: 0; padding: 0.4rem 0.7rem; font-size: 0.85rem; width: auto; }
+      .vacio { text-align: center; }
     </style>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
-    <script src="config.js"></script>
   </head>
   <body>
     <main>
       <h2>Reporte de incidencias – FISI</h2>
 
+      <div id="barra" hidden>
+        <span class="yo" id="yo"></span>
+        <button class="secundario" onclick="irNuevo()">Nuevo reporte</button>
+        <button class="secundario" onclick="irLista()">Tickets</button>
+        <button class="secundario" onclick="salir()">Salir</button>
+      </div>
+
       <div id="login" class="card">
         <label for="email">Correo</label>
-        <input id="email" type="email" placeholder="docente@unmsm.edu.pe" />
+        <input id="email" type="email" placeholder="docente@unmsm.edu.pe" autocomplete="username" />
         <label for="pass">Contraseña</label>
-        <input id="pass" type="password" placeholder="••••••••" />
+        <input id="pass" type="password" placeholder="••••••••" autocomplete="current-password" />
         <button onclick="login()">Iniciar sesión</button>
       </div>
 
@@ -136,106 +104,186 @@
         <div class="fila">
           <div>
             <label for="pabellon">Pabellón</label>
-            <select id="pabellon">
-              <option value="" disabled selected>Elegir…</option>
-              <option value="Nuevo pabellón">Nuevo pabellón</option>
-              <option value="Antiguo pabellón">Antiguo pabellón</option>
-            </select>
+            <select id="pabellon"></select>
           </div>
           <div>
             <label for="laboratorio">Laboratorio</label>
-            <select id="laboratorio">
-              <option value="" disabled selected>Elegir…</option>
-              <option>1</option>
-              <option>2</option>
-              <option>3</option>
-              <option>4</option>
-              <option>5</option>
-              <option>6</option>
-              <option>7</option>
-              <option>8</option>
-            </select>
+            <select id="laboratorio"></select>
           </div>
         </div>
 
-        <label for="categoria">Equipo con falla</label>
-        <select id="categoria" onchange="cambiarCategoria()">
-          <option value="pantalla">Pantalla interactiva</option>
-          <option value="proyector">Proyector</option>
-        </select>
+        <label for="categoria">¿Con qué está relacionada la incidencia?</label>
+        <select id="categoria" onchange="cambiarCategoria()"></select>
 
-        <label id="lbl" for="detalle"></label>
-        <textarea id="detalle" rows="3"></textarea>
+        <label for="subcategoria">¿Cuál es el problema?</label>
+        <select id="subcategoria"></select>
+
+        <div id="bloqueAfectados" hidden>
+          <label for="afectados">Cantidad de equipos afectados</label>
+          <select id="afectados"></select>
+        </div>
+
+        <label for="comentario">Comentario (opcional)</label>
+        <textarea id="comentario" rows="3" maxlength="500"></textarea>
         <button onclick="resumir()">Ver resumen</button>
       </div>
 
       <div id="resumen" class="card" hidden>
         <p>Esto es lo que se registrará:</p>
-        <pre id="txt"></pre>
+        <dl id="dl" class="resumen"></dl>
         <button onclick="confirmar()">Confirmar</button>
         <button class="secundario" onclick="descartar()">Descartar</button>
       </div>
 
       <div id="fin" class="card" hidden>
         <p id="msg"></p>
-        <button onclick="ver('form')">Nuevo reporte</button>
+        <button onclick="irNuevo()">Nuevo reporte</button>
+      </div>
+
+      <div id="lista" hidden>
+        <button class="secundario" onclick="cargarLista()">Actualizar</button>
+        <div id="items"></div>
       </div>
     </main>
 
     <script>
-      const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       const $ = (id) => document.getElementById(id);
-      const ver = (id) =>
-        ['login', 'form', 'resumen', 'fin'].forEach(
-          (s) => ($(s).hidden = s !== id),
-        );
-      const CAMPO = {
-        pantalla:
-          '¿Qué falla tiene la pantalla? (sin imagen, no responde al tacto...)',
-        proyector: '¿Qué falla tiene el proyector? (no enciende, sin señal...)',
+      const VISTAS = ['login', 'form', 'resumen', 'fin', 'lista'];
+      const ver = (id) => {
+        VISTAS.forEach((s) => ($(s).hidden = s !== id));
+        $('barra').hidden = id === 'login';
       };
-      let token = null,
-        borrador = null;
+      const ESTADOS_SIGUIENTES = { 'Registrado': ['En atención', 'Resuelto'], 'En atención': ['Resuelto'] };
+      const AVISO = {
+        pendiente: ['Aviso pendiente', 'warn'],
+        procesando: ['Enviando aviso', 'info'],
+        enviada: ['Soporte notificado', 'ok'],
+        fallida: ['Aviso fallido', 'bad'],
+      };
 
-      function cambiarCategoria() {
-        $('lbl').textContent = CAMPO[$('categoria').value];
+      let token = sessionStorage.getItem('token');
+      let usuario = JSON.parse(sessionStorage.getItem('usuario') || 'null');
+      let catalogo = null;
+      let borrador = null;
+
+      function el(tag, texto, clase) {
+        const e = document.createElement(tag);
+        if (texto !== undefined) e.textContent = texto;
+        if (clase) e.className = clase;
+        return e;
       }
-      cambiarCategoria();
+      function llenar(select, valores, conPlaceholder) {
+        select.replaceChildren();
+        if (conPlaceholder) {
+          const o = el('option', 'Elegir…');
+          o.value = ''; o.disabled = true; o.selected = true;
+          select.append(o);
+        }
+        valores.forEach((v) => {
+          const o = el('option', v.texto ?? v);
+          o.value = v.valor ?? v;
+          select.append(o);
+        });
+      }
+      function mensajeError(d) {
+        if (!d) return 'No se pudo conectar con el servidor.';
+        if (typeof d.detail === 'string') return d.detail;
+        return 'Revisa los datos ingresados.';
+      }
+
+      async function api(ruta, opciones = {}) {
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers.Authorization = 'Bearer ' + token;
+        try {
+          const r = await fetch('/api' + ruta, { ...opciones, headers });
+          let d = null;
+          try { d = await r.json(); } catch (_) {}
+          if (r.status === 401 && token) { salir(); alert('Tu sesión expiró. Inicia sesión de nuevo.'); }
+          return { ok: r.ok, data: d };
+        } catch (_) {
+          return { ok: false, data: null };
+        }
+      }
+
+      async function cargarCatalogo() {
+        const r = await api('/categorias');
+        if (!r.ok) { alert('No se pudo cargar el catálogo de categorías.'); return false; }
+        catalogo = r.data;
+        llenar($('pabellon'), catalogo.pabellones, true);
+        llenar($('laboratorio'), catalogo.laboratorios, true);
+        llenar($('categoria'), catalogo.categorias.map((c) => ({ valor: c.id, texto: c.nombre })));
+        llenar($('afectados'), catalogo.afectados, true);
+        cambiarCategoria();
+        return true;
+      }
+      function categoriaActual() {
+        return catalogo.categorias.find((c) => c.id === $('categoria').value);
+      }
+      function cambiarCategoria() {
+        const c = categoriaActual();
+        llenar($('subcategoria'), c.subcategorias, true);
+        $('bloqueAfectados').hidden = !c.pide_afectados;
+        $('afectados').value = '';
+      }
 
       async function login() {
-        const { data, error } = await sb.auth.signInWithPassword({
-          email: $('email').value,
-          password: $('pass').value,
+        const r = await api('/login', {
+          method: 'POST',
+          body: JSON.stringify({ email: $('email').value, password: $('pass').value }),
         });
-        if (error) return alert(error.message);
-        token = data.session.access_token;
+        if (!r.ok) return alert(mensajeError(r.data));
+        token = r.data.access_token;
+        usuario = { email: r.data.email, rol: r.data.rol };
+        sessionStorage.setItem('token', token);
+        sessionStorage.setItem('usuario', JSON.stringify(usuario));
+        $('pass').value = '';
+        await entrar();
+      }
+      async function entrar() {
+        $('yo').textContent = usuario.email + ' (' + usuario.rol + ')';
+        if (!catalogo && !(await cargarCatalogo())) return;
+        usuario.rol === 'soporte' ? irLista() : irNuevo();
+      }
+      function salir() {
+        token = null; usuario = null; borrador = null;
+        sessionStorage.clear();
+        ver('login');
+      }
+
+      function irNuevo() {
+        $('comentario').value = '';
         ver('form');
       }
       function resumir() {
-        if (!$('pabellon').value || !$('laboratorio').value)
-          return alert('Elige el pabellón y el laboratorio.');
+        const c = categoriaActual();
+        if (!$('pabellon').value || !$('laboratorio').value) return alert('Elige el pabellón y el laboratorio.');
+        if (!$('subcategoria').value) return alert('Elige cuál es el problema.');
+        if (c.pide_afectados && !$('afectados').value) return alert('Indica la cantidad de equipos afectados.');
         borrador = {
           pabellon: $('pabellon').value,
           laboratorio: $('laboratorio').value,
-          categoria: $('categoria').value,
-          detalle: $('detalle').value,
+          categoria: c.id,
+          subcategoria: $('subcategoria').value,
+          afectados: c.pide_afectados ? $('afectados').value : null,
+          comentario: $('comentario').value.trim() || null,
         };
-        $('txt').textContent = JSON.stringify(borrador, null, 2);
+        const filas = [
+          ['Pabellón', borrador.pabellon],
+          ['Laboratorio', borrador.laboratorio],
+          ['Categoría', c.nombre],
+          ['Problema', borrador.subcategoria],
+        ];
+        if (borrador.afectados) filas.push(['Afectados', borrador.afectados]);
+        if (borrador.comentario) filas.push(['Comentario', borrador.comentario]);
+        $('dl').replaceChildren(...filas.flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
         ver('resumen');
       }
       async function confirmar() {
-        const r = await fetch('/api/tickets', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + token,
-          },
-          body: JSON.stringify(borrador),
-        });
-        const d = await r.json();
+        const r = await api('/tickets', { method: 'POST', body: JSON.stringify(borrador) });
         $('msg').textContent = r.ok
-          ? `Ticket #${d.id} registrado. Soporte será notificado.`
-          : 'Error: ' + JSON.stringify(d);
+          ? `Ticket #${r.data.id} registrado. Soporte será notificado.`
+          : 'No se pudo registrar: ' + mensajeError(r.data);
+        if (r.ok) borrador = null;
         ver('fin');
       }
       function descartar() {
@@ -243,6 +291,51 @@
         $('msg').textContent = 'Reporte descartado. No se registró nada.';
         ver('fin');
       }
+
+      function irLista() { ver('lista'); cargarLista(); }
+      async function cargarLista() {
+        const r = await api('/tickets');
+        const cont = $('items');
+        cont.replaceChildren();
+        if (!r.ok) { cont.append(el('p', 'No se pudieron cargar los tickets.', 'card vacio')); return; }
+        if (r.data.length === 0) { cont.append(el('p', 'Aún no hay tickets registrados.', 'card vacio')); return; }
+        r.data.forEach((t) => cont.append(tarjetaTicket(t)));
+      }
+      function tarjetaTicket(t) {
+        const card = el('div', undefined, 'card ticket');
+        card.append(el('h3', `#${t.id} · ${t.categoria}: ${t.subcategoria}`));
+        const cuando = new Date(t.creado_en).toLocaleString('es-PE');
+        card.append(el('p', `${t.pabellon}, laboratorio ${t.laboratorio} · ${t.docente} · ${cuando}`, 'meta'));
+        if (t.afectados) card.append(el('p', 'Afectados: ' + t.afectados, 'com'));
+        if (t.comentario) card.append(el('p', t.comentario, 'com'));
+
+        const tags = el('div', undefined, 'etiquetas');
+        tags.append(el('span', t.estado, 'tag ' + (t.estado === 'Resuelto' ? 'ok' : t.estado === 'En atención' ? 'info' : 'warn')));
+        const [texto, clase] = AVISO[t.notificacion] || ['Sin aviso', 'bad'];
+        const detalle = t.intentos ? ` (${t.intentos} intento${t.intentos > 1 ? 's' : ''})` : '';
+        tags.append(el('span', texto + detalle, 'tag ' + clase));
+        card.append(tags);
+        if (usuario.rol === 'soporte' && t.ultimo_error) card.append(el('p', 'Último error: ' + t.ultimo_error, 'meta'));
+
+        const siguientes = ESTADOS_SIGUIENTES[t.estado] || [];
+        if (usuario.rol === 'soporte' && siguientes.length) {
+          const acc = el('div', undefined, 'acciones');
+          siguientes.forEach((s) => {
+            const b = el('button', 'Marcar como ' + s.toLowerCase());
+            b.onclick = async () => {
+              const r = await api(`/tickets/${t.id}/estado`, { method: 'PATCH', body: JSON.stringify({ estado: s }) });
+              if (!r.ok) alert(mensajeError(r.data));
+              cargarLista();
+            };
+            acc.append(b);
+          });
+          card.append(acc);
+        }
+        return card;
+      }
+
+      // Al recargar la página, se conserva la sesión de la pestaña.
+      if (token && usuario) entrar(); else ver('login');
     </script>
   </body>
 </html>

@@ -1,0 +1,49 @@
+{
+  "pabellones": ["Nuevo pabellón", "Antiguo pabellón"],
+  "laboratorios": ["1", "2", "3", "4", "5", "6", "7", "8"],
+  "afectados": ["1 PC", "2-5 PCs", "Más de 5 PCs", "Todo el laboratorio"],
+  "categorias": [
+    {
+      "id": "pantalla",
+      "nombre": "Pantalla interactiva",
+      "pide_afectados": false,
+      "subcategorias": ["No enciende", "Sin imagen", "No responde al tacto", "Otro"]
+    },
+    {
+      "id": "proyector",
+      "nombre": "Proyector",
+      "pide_afectados": false,
+      "subcategorias": ["No enciende", "Sin imagen", "Imagen borrosa"]
+    },
+    {
+      "id": "pc_docente",
+      "nombre": "PC Docente",
+      "pide_afectados": false,
+      "subcategorias": ["Sin internet", "Sin audio", "No enciende", "Pantalla negra", "Muy lenta"]
+    },
+    {
+      "id": "pc_estudiante",
+      "nombre": "PC Estudiante",
+      "pide_afectados": true,
+      "subcategorias": ["No enciende", "Falla/falta periférico", "Falla pantalla"]
+    },
+    {
+      "id": "red",
+      "nombre": "Red",
+      "pide_afectados": true,
+      "subcategorias": ["Sin internet", "Internet lento"]
+    },
+    {
+      "id": "software",
+      "nombre": "Software",
+      "pide_afectados": true,
+      "subcategorias": ["No abre", "Presenta errores", "No instalado"]
+    },
+    {
+      "id": "electricidad",
+      "nombre": "Electricidad",
+      "pide_afectados": true,
+      "subcategorias": ["Tomacorrientes defectuoso", "Sin energía"]
+    }
+  ]
+}
